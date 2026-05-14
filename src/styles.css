@@ -1,0 +1,225 @@
+@import "tailwindcss";
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-primary-glow: var(--primary-glow);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 1.5rem;
+  --background: #0b1020;
+  --foreground: #ffffff;
+  --card: #121a2f;
+  --card-foreground: #ffffff;
+  --popover: rgba(18, 26, 47, 0.9);
+  --popover-foreground: #ffffff;
+  --primary: #00d48a;
+  --primary-foreground: #081c13;
+  --primary-glow: rgba(0, 212, 138, 0.35);
+  --secondary: #5b8cff;
+  --secondary-foreground: #ffffff;
+  --muted: rgba(255, 255, 255, 0.06);
+  --muted-foreground: #9ca3af;
+  --accent: #5b8cff;
+  --accent-foreground: #ffffff;
+  --destructive: #ff5a5a;
+  --destructive-foreground: #ffffff;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.08);
+  --ring: rgba(0, 212, 138, 0.35);
+  --gradient-primary: linear-gradient(135deg, #00d48a, #5b8cff);
+  --gradient-hero:
+    radial-gradient(circle at top, rgba(0, 212, 138, 0.18), transparent 30%),
+    radial-gradient(circle at 15% 20%, rgba(91, 140, 255, 0.18), transparent 20%), #0b1020;
+  --shadow-glow: 0 30px 80px -30px rgba(0, 212, 138, 0.25);
+  --shadow-card: 0 18px 50px -20px rgba(0, 0, 0, 0.5);
+  --chart-1: #00d48a;
+  --chart-2: #5b8cff;
+  --chart-3: #ffffff;
+  --chart-4: #ff5a5a;
+  --chart-5: #9ca3af;
+  --sidebar: #121a2f;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #00d48a;
+  --sidebar-primary-foreground: #081c13;
+  --sidebar-accent: #5b8cff;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(255, 255, 255, 0.12);
+  --sidebar-ring: rgba(91, 140, 255, 0.2);
+}
+
+@layer utilities {
+  .bg-glass {
+    background: rgba(18, 26, 47, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(32px);
+  }
+
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(40px);
+  }
+
+  .glow-ring {
+    box-shadow: 0 0 60px rgba(0, 212, 138, 0.24);
+    border: 1px solid rgba(0, 212, 138, 0.18);
+  }
+
+  .animate-float {
+    animation: float-card 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-soft {
+    animation: pulse-soft 2.8s ease-in-out infinite;
+  }
+
+  .animate-spin-slow {
+    animation: spin-slow 12s linear infinite;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 24px rgba(0, 212, 138, 0.35);
+  }
+
+  .bg-ghost {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .page-shell {
+    position: relative;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: var(--background);
+    background-image:
+      radial-gradient(circle at top left, rgba(0, 212, 138, 0.16), transparent 24%),
+      radial-gradient(circle at 90% 10%, rgba(91, 140, 255, 0.12), transparent 20%),
+      radial-gradient(circle at 20% 85%, rgba(255, 255, 255, 0.06), transparent 18%);
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  .page-shell::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at top, rgba(255, 255, 255, 0.04), transparent 40%);
+  }
+
+  .content-shell {
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-card {
+    border-radius: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(18, 26, 47, 0.9);
+    backdrop-filter: blur(36px);
+    box-shadow: var(--shadow-card);
+  }
+}
+
+@keyframes float-card {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes spin-slow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+    background:
+      radial-gradient(circle at top, rgba(0, 212, 138, 0.08), transparent 32%),
+      radial-gradient(circle at 85% 8%, rgba(91, 140, 255, 0.08), transparent 18%),
+      var(--background);
+    color: var(--foreground);
+    font-family:
+      Inter,
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif;
+  }
+}

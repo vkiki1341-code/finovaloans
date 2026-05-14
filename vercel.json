@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "builds": [{ "src": "api/index.ts", "use": "@vercel/node" }],
+  "routes": [
+    { "src": "/favicon.ico", "dest": "/api/index.ts" },
+    { "src": "/sw.js", "dest": "/api/index.ts" },
+    { "src": "/manifest.json", "dest": "/api/index.ts" },
+    { "src": "/icon-192.svg", "dest": "/api/index.ts" },
+    { "src": "/icon-512.svg", "dest": "/api/index.ts" },
+    { "src": "/assets/(.*)", "dest": "/api/index.ts" },
+    { "src": "/(.*)", "dest": "/api/index.ts" }
+  ],
+  "crons": [
+    {
+      "path": "/api/disburse",
+      "schedule": "0 */6 * * *"
+    }
+  ],
+  "env": {
+    "CRON_SECRET": "@cron_secret",
+    "MPESA_CALLBACK_URL": "@mpesa_callback_url"
+  }
+}

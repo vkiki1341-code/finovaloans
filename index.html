@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta
+      name="description"
+      content="Finova Loans — instant M-Pesa loans for Kenyan users with fast approval and flexible repayment."
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Finova Loans" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-192.svg" />
+    <title>Finova Loans</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family:
+          Inter,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        background: #020617;
+        color: #e2e8f0;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+
+      body {
+        background:
+          radial-gradient(circle at top, rgba(34, 197, 94, 0.18), transparent 25%),
+          linear-gradient(180deg, #020617 0%, #07152e 100%);
+        color: #f8fafc;
+        line-height: 1.5;
+      }
+
+      #root {
+        min-height: 100vh;
+      }
+
+      .frame {
+        width: min(1180px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 32px 0 48px;
+      }
+
+      .hero {
+        display: grid;
+        gap: 28px;
+        padding: clamp(40px, 6vw, 80px) 0;
+        text-align: center;
+      }
+
+      .hero .eyebrow {
+        display: inline-flex;
+        padding: 0.65rem 1rem;
+        border-radius: 999px;
+        background: rgba(34, 197, 94, 0.16);
+        color: #d9f99d;
+        letter-spacing: 0.08em;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+      }
+
+      .hero h1 {
+        margin: 0;
+        font-size: clamp(2.6rem, 6vw, 4.4rem);
+        line-height: 1.02;
+        font-weight: 800;
+      }
+
+      .hero p {
+        margin: 0;
+        max-width: 720px;
+        margin-inline: auto;
+        color: #cbd5e1;
+        font-size: clamp(1rem, 1.2vw, 1.25rem);
+      }
+
+      .cta {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+        margin-top: 1.75rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        border-radius: 999px;
+        padding: 16px 26px;
+        min-width: 180px;
+        text-decoration: none;
+        font-weight: 700;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease,
+          background-color 0.2s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #22c55e, #14b8a6);
+        color: #020617;
+        box-shadow: 0 18px 40px rgba(34, 197, 94, 0.22);
+      }
+
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.08);
+        color: #f8fafc;
+        border: 1px solid rgba(226, 232, 240, 0.12);
+      }
+
+      .grid {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        margin-top: 38px;
+      }
+
+      .card {
+        background: rgba(15, 23, 42, 0.85);
+        border: 1px solid rgba(148, 163, 184, 0.12);
+        border-radius: 28px;
+        padding: 26px;
+        min-height: 180px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .card h2 {
+        margin: 0 0 0.85rem;
+        font-size: 1.15rem;
+      }
+
+      .card p {
+        margin: 0;
+        color: #cbd5e1;
+        line-height: 1.7;
+      }
+
+      .footer {
+        margin-top: 56px;
+        padding: 24px 0 0;
+        border-top: 1px solid rgba(148, 163, 184, 0.12);
+        color: #94a3b8;
+        text-align: center;
+      }
+
+      @media (max-width: 640px) {
+        .frame {
+          width: min(100%, calc(100% - 24px));
+          padding: 28px 0 40px;
+        }
+
+        .hero {
+          gap: 22px;
+        }
+
+        .cta {
+          gap: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div class="frame">
+        <div class="hero">
+          <span class="eyebrow">M-Pesa Loans for Kenya</span>
+          <h1>Instant loans on M-Pesa — built for Kenyan borrowers.</h1>
+          <p>
+            Get emergency, personal, or business loans with fast approval, transparent terms, and
+            direct M-Pesa delivery.
+          </p>
+          <div class="cta">
+            <a class="btn btn-primary" href="/auth?mode=signup">Apply Now</a>
+            <a class="btn btn-secondary" href="/dashboard">View Loan Options</a>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h2>Fast M-Pesa funding</h2>
+            <p>Approved loans land in your M-Pesa account quickly so you can cover urgent needs.</p>
+          </div>
+          <div class="card">
+            <h2>Kenyan-first pricing</h2>
+            <p>
+              Rates and repayment schedules designed around local loan behavior and income cycles.
+            </p>
+          </div>
+          <div class="card">
+            <h2>Flexible repayment</h2>
+            <p>Choose loan terms from 30 to 180 days with no hidden fees or surprises.</p>
+          </div>
+        </div>
+
+        <div class="footer">
+          <p>Responsive Vite entrypoint for easy Vercel deployment.</p>
+        </div>
+      </div>
+    </div>
+
+    <script type="module">
+      import "@tanstack/react-start/default-entry/client";
+    </script>
+  </body>
+</html>
